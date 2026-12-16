@@ -91,8 +91,8 @@
 Requires Rust 1.95+ (stable):
 ```bash
 git clone <your-repo-url>
-cd soundcraft-main
-cargo build --release -p soundcraft
+
+cargo build --release -p
 ```
 To build and package all three platforms (macOS Apple Silicon, macOS Intel, and Windows x64):
 ```bash
