@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="Main.png" alt="SoundStages v0.21.0 Main" width="640" />
+  <img src="Main.png" alt="SoundStages v0.21.0 Main" width="800" />
 </p>
 
 # SoundStages v0.21.0
@@ -12,16 +12,35 @@
 
 ### Local AI Composition & Conducting (100% Offline)
 - **AI Composer (Wuerfel Dual-AI)** — Powered by two local 10M Int8 (`Q8`) models (`wuerfel_10m_q8.mai` + `wuerfel_piano_10m_q8.mai`) and 14 composer/style DNA libraries (`Maestro`, `Fusion`, `Chopin`, `Bach`, `Beethoven`, `Debussy`, `Mendelssohn`, `Tchaikovsky`, `Puccini`, `Classical`, `Romantic`, `Baroque`, `Jazz`, `Ambient`). Sketch full arrangements, melodies, harmony/chords, or bass lines directly onto the Piano Roll in Replace, Layer, or Append mode.
+
+<p align="center">
+  <img src="AI.png" alt="SoundStages v0.21.0 AI" width="800" />
+</p>
+
 - **AI Conductor (Disklavier-Trained Micro-AI)** — Embedded ~960 KB `Q8` transformer trained on 10,000 real performance excerpts from 2,039 Yamaha Piano-e-Competition Disklavier recordings plus multi-instrument phrasing data. Adds natural phrase rubato, chord rolling, melodic voice-leading, phrase-arch dynamics, legato/breath shaping, and optional Tempo Map breathing.
 
 ### Studio Interface & Workflow
 - **Logic-Inspired Studio UI** — Responsive top control bar, left Dual Channel Strip Inspector, collapsible/full-screen lower Mixer, global yellow Cycle Loop ribbon across arrangement and MIDI editors, and full Undo/Redo.
 - **Piano Roll Editor** — Velocity editing tool, live note auditioning (click, place, drag, arrow keys), copy/cut/paste/repeat (`Cmd+C` / `Cmd+V` / `Cmd+D`), clickable playhead scrubbing, and direct `Composer` & `Conductor` buttons.
+
+<p align="center">
+  <img src="Score.png" alt="SoundStages v0.21.0 Score" width="800" />
+</p>
+
 - **Engraved Score Editor** — Embedded `LASSUS.TTF` music notation font, resizable window, Linear / Wrapped / Page views, Treble / Bass / Piano Grand Staff, automatic beaming & shared chord stems, mid-score Time Signature and Key Signature changes, live auditioning, and arrow-key pitch/time nudging.
 - **Fade Tool & Flex Time-Stretching** — Interactive fade-in/fade-out wedges with continuous concave/linear/convex curve handles, plus pitch-preserving WSOLA Flex time-stretching that follows session tempo changes automatically.
 
+<p align="center">
+  <img src="Zone.png" alt="SoundStages v0.21.0 ZoneSampler" width="800" />
+</p>
+
 ### Instruments & Effects
 - **ZoneSampler** — Multi-sample instrument builder with vertical velocity stacking, Round Robin (`GroupRR`), color-coded keyswitches (automatable via NKSP scripting), Kontakt-inspired Performance view with drag-and-drop controls & wallpaper, `.scinst` compressed instrument packages, and **NKI import**.
+
+<p align="center">
+  <img src="EQ.png" alt="SoundStages v0.21.0 EQ" width="800" />
+</p>
+
 - **TriSynth** — 3-oscillator polyphonic synthesizer with live modulation and filter controls.
 - **Studio Effects Suite** — Color-coded Channel EQ, Adaptive Limiter, Compressor, Multipressor, Pitch Correction, Chorus, DeEsser, Clip Distortion, Echo, Enveloper, Tremolo, Delay Designer, Noise Gate, and Room Simulator Reverb — plus VST3, CLAP, and AU plugin hosting.
 
