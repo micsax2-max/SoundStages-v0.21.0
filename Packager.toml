@@ -1,0 +1,77 @@
+# =============================================================================
+# SoundStages — Cross-Platform Packaging Configuration (cargo-packager)
+# =============================================================================
+# Supports Apple Silicon macOS (aarch64-apple-darwin), Intel macOS
+# (x86_64-apple-darwin), and Windows x64 (x86_64-pc-windows-gnu).
+#
+# Embedded inside the SoundStages binary:
+#   - App icons (Dock / Window / About)
+#   - LASSUS.TTF music notation font for Score Editor
+#   - AI Conductor Q8 model (conductor_micro_q8.mai, ~960 KB)
+#   - All 14 Wuerfel style DNA libraries
+#
+# Bundled alongside the binary as external resources:
+#   - assets/models/wuerfel_10m_q8.mai       (10M Command AI, Q8)
+#   - assets/models/wuerfel_piano_10m_q8.mai (10M Piano Melody AI, Q8)
+#   - README.md, LICENSE-MIT, LICENSE-APACHE, ATTRIBUTION.md
+#
+# Build & package all 3 platforms in one command:
+#   bash scripts/package_all.sh
+#
+# Or run individually:
+#   # macOS Apple Silicon (.app & .dmg)
+#   cargo build --offline --release --target aarch64-apple-darwin -p soundcraft
+#   cargo packager --release --target aarch64-apple-darwin -f app,dmg
+#
+#   # macOS Intel (.app & .dmg)
+#   cargo build --offline --release --target x86_64-apple-darwin -p soundcraft
+#   cargo packager --release --target x86_64-apple-darwin -f app,dmg
+#
+#   # Windows x64 (NSIS installer .exe via cargo-zigbuild + makensis)
+#   cargo zigbuild --offline --release --target x86_64-pc-windows-gnu -p soundcraft
+#   cargo packager --release --target x86_64-pc-windows-gnu -f nsis
+# =============================================================================
+
+name = "soundstages"
+product-name = "SoundStages"
+identifier = "dev.soundstages.daw"
+version = "0.21.0"
+description = "Pure-Rust Digital Audio Workstation with ZoneSampler, Score Editor, AI Conductor, and Wuerfel Dual-AI Composer"
+long-description = """
+SoundStages is a native, pure-Rust Digital Audio Workstation featuring a Logic-inspired arrangement,
+dual channel strip inspector, floating mixer, Piano Roll, engraved Score Editor, ZoneSampler with
+velocity layers, Round Robin, keyswitches & NKI import, Flex time-stretching, Fade Tool,
+an embedded Disklavier-trained Micro-AI Conductor, and Wuerfel's Dual 10M AI Composer.
+"""
+category = "Music"
+authors = ["Saxon Studio (@micsax2-max)"]
+out-dir = "target/release"
+
+binaries = [
+  { path = "SoundStages", main = true }
+]
+
+# External runtime files bundled into macOS .app/Contents/Resources and Windows install dir
+resources = [
+  "assets/models/wuerfel_10m_q8.mai",
+  "assets/models/wuerfel_piano_10m_q8.mai",
+  "README.md",
+  "LICENSE-MIT",
+  "LICENSE-APACHE",
+  "ATTRIBUTION.md"
+]
+
+# Default formats (overridden per-target via -f app,dmg or -f nsis)
+formats = [
+  "app",
+  "dmg"
+]
+
+icons = [
+  "assets/app-icon/soundstages.icns",
+  "assets/app-icon/soundstages.ico",
+  "assets/app-icon/soundstages-1024.png"
+]
+
+[nsis]
+compression = "zlib"
