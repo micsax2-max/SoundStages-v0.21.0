@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="Main.png" alt="SoundStages v0.21.0 Main" width="140" />
+  <img src="Main.png" alt="SoundStages v0.21.0 Main" width="640" />
 </p>
 
 # SoundStages v0.21.0
