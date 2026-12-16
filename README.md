@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="Main.png" alt="SoundStages v0.21.0 Main" width="140" />
+</p>
+
 # SoundStages v0.21.0
 
 **SoundStages** is a fast, native, pure-Rust Digital Audio Workstation built for modern music production, orchestral mockups, notation, and local AI-assisted composition & performance — with **zero cloud dependencies**.
